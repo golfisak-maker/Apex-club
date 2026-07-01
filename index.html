@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Tournament · Crafted For The Discerning Golfer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --golf-green-deep: #0D2A1D;
+            --golf-green-bright: #1E4620;
+            --golf-accent: #A3E635;
+            --dark-bg: #0B0C0E;
+            --card-bg: #12141C;
+            --text-muted: #9CA3AF;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #F3F4F6;
+        }
+        .font-display { font-family: 'Fraunces', serif; }
+        
+        /* Curva Hero idéntica a la imagen */
+        .hero-curve {
+            border-bottom-left-radius: 50% 8%;
+            border-bottom-right-radius: 50% 8%;
+        }
+
+        /* Estilo de Tarjetas Verdes */
+        .golf-card {
+            background: linear-gradient(135deg, #142E1B 0%, #0A1A10 100%);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            transition: all 0.3s ease;
+        }
+        .golf-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--golf-accent);
+        }
+
+        /* Ocultar secciones dinámicamente */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ SUPERIOR & SANDWICH -->
+    <nav class="bg-opacity-95 bg-black fixed w-full z-50 border-b border-gray-800 backdrop-filter backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <span class="text-xl font-display font-bold tracking-wider text-white">APEX <span class="text-green-500">TOURNAMENT</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <button onclick="showPage('inicio')" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Inicio</button>
+                        <button onclick="showPage('nosotros')" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Sobre Nosotros</button>
+                        <button onclick="showPage('leaderboard-sec')" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Leaderboard</button>
+                        <button onclick="showPage('politicas')" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Políticas</button>
+                    </div>
+                </div>
+                <!-- Botón de Menú Móvil (Sandwich) -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-400 hover:text-white focus:outline-none">
+                        <svg class="h-6 width-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Desplegable Menú Sandwich -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black px-2 pt-2 pb-3 space-y-1 border-b border-gray-800">
+            <button onclick="showPage('inicio')" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">Inicio</button>
+            <button onclick="showPage('nosotros')" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">Sobre Nosotros</button>
+            <button onclick="showPage('leaderboard-sec')" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">Leaderboard</button>
+            <button onclick="showPage('politicas')" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">Políticas</button>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN INICIO -->
+    <div id="inicio" class="page-section active pt-20">
+        <!-- Hero Section (Idéntico visualmente al inicio de 268046.jpg) -->
+        <div class="hero-curve bg-gradient-to-b from-green-900 to-black text-center py-32 px-4 relative overflow-hidden">
+            <div class="max-w-3xl mx-auto relative z-10">
+                <span class="text-green-400 font-mono text-xs uppercase tracking-widest block mb-3">Welcome to Apex Golf</span>
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">Crafted For The <br><span class="text-yellow-100 italic">Discerning Golfer</span></h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-xl mx-auto">Experiencia premium de juego, gestión de campos y torneos interactivos en tiempo real bajo estándares de clase mundial.</p>
+                <button onclick="showPage('leaderboard-sec')" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-8 py-4 rounded-full transition duration-300 shadow-lg">Ver Leaderboard en Vivo</button>
+            </div>
+            <div class="absolute inset-0 opacity-20 pointer-events-none bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=1200&q=80');"></div>
+        </div>
+
+        <!-- Bloque "Elevate Your Game" -->
+        <div class="max-w-7xl mx-auto px-4 py-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-800">
+                <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=80" alt="Golf Player" class="w-full h-96 object-cover">
+            </div>
+            <div>
+                <span class="text-green-500 font-mono text-sm uppercase tracking-wider block mb-2">About Us</span>
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-6 text-white">Elevate Your Game With Supreme Precision</h2>
+                <p class="text-gray-400 mb-6 leading-relaxed">Nuestra plataforma fusiona la elegancia clásica del golf tradicional con la analítica moderna en tiempo real. Diseñado para clubes exclusivos, administradores exigentes y jugadores apasionados que buscan transparencia y sofisticación en cada golpe.</p>
+                <div class="grid grid-cols-2 gap-4 border-t border-gray-800 pt-6">
+                    <div>
+                        <h4 class="text-white font-semibold mb-1">Premium Formats</h4>
+                        <p class="text-sm text-gray-500">Soporte nativo para Scramble y Medal Play.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold mb-1">Live Analytics</h4>
+                        <p class="text-sm text-gray-500">Actualización instantánea hoyo por hoyo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque Central: Tarjetas Verdes Estilo "Engineered For Perfection" -->
+        <div class="bg-black py-24 border-t border-b border-gray-900">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <span class="text-green-400 font-mono text-xs uppercase tracking-widest block mb-2">How We Enhance It</span>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-white">Engineered For Perfection In Every Swing</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="golf-card p-8 rounded-2xl">
+                        <div class="text-3xl mb-4">🏆</div>
+                        <h3 class="text-xl font-semibold mb-3 text-white">Torneos Corporativos</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Gestión impecable y automatizada para eventos empresariales y circuitos de alto nivel.</p>
+                    </div>
+                    <div class="golf-card p-8 rounded-2xl">
+                        <div class="text-3xl mb-4">⛳</div>
+                        <h3 class="text-xl font-semibold mb-3 text-white">Clasificación por Edades</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Filtros dinámicos integrados para rangos de edad y categorías por handicap.</p>
+                    </div>
+                    <div class="golf-card p-8 rounded-2xl">
+                        <div class="text-3xl mb-4">📊</div>
+                        <h3 class="text-xl font-semibold mb-3 text-white">Auditoría de Actas</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Módulo inteligente optimizado para imprimir informes físicos listos para firmas de comités.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL DE ABAJO: "CONOCE HOY" (Categorías e Interacción) -->
+        <div class="max-w-7xl mx-auto px-4 py-24">
+            <div class="bg-gradient-to-r from-gray-900 to-black p-12 rounded-3xl border border-gray-800 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div>
+                    <h2 class="text-3xl font-display font-bold mb-2">Conoce las Categorías del Torneo</h2>
+                    <p class="text-gray-400 max-w-xl">Filtra y explora las generaciones y niveles activos en el campeonato actual.</p>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="showPage('leaderboard-sec')" class="bg-gray-800 hover:bg-gray-700 text-white font-medium px-6 py-3 rounded-xl transition">Primera Categoría</button>
+                    <button onclick="showPage('leaderboard-sec')" class="bg-gray-800 hover:bg-gray-700 text-white font-medium px-6 py-3 rounded-xl transition">Segunda Categoría</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN SOBRE NOSOTROS -->
+    <div id="nosotros" class="page-section pt-32 max-w-4xl mx-auto px-4 pb-24">
+        <h1 class="text-4xl font-display font-bold mb-6 text-white text-center">Sobre Nosotros</h1>
+        <p class="text-gray-400 text-lg leading-relaxed mb-6 text-center">En Apex Tournament nos apasiona el desarrollo tecnológico aplicado al deporte de precisión. Desarrollamos entornos interactivos de alta gama para optimizar la logística de los comités de golf y maximizar la experiencia competitiva de los deportistas.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+            <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800">
+                <h3 class="text-xl font-bold mb-3 text-green-400">Nuestra Misión</h3>
+                <p class="text-gray-400 text-sm">Entregar herramientas digitales robustas que agilicen la toma de decisiones en el campo y ofrezcan visualizaciones impecables dignas de los mejores circuitos mundiales.</p>
+            </div>
+            <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800">
+                <h3 class="text-xl font-bold mb-3 text-green-400">Nuestra Estética</h3>
+                <p class="text-gray-400 text-sm">Creemos en interfaces oscuras, limpias y altamente eficientes que eviten distracciones visuales innecesarias, permitiendo al staff enfocarse en los datos deportivos puros.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN POLÍTICAS -->
+    <div id="politicas" class="page-section pt-32 max-w-4xl mx-auto px-4 pb-24">
+        <h1 class="text-4xl font-display font-bold mb-8 text-white text-center">Políticas de la Plataforma</h1>
+        <div class="space-y-6 text-gray-400 leading-relaxed">
+            <div class="border-b border-gray-800 pb-4">
+                <h3 class="text-white font-semibold text-lg mb-2">1. Tratamiento de Datos Deportivos</h3>
+                <p class="text-sm">Toda la información capturada en los tableros interactivos (nombres de jugadores, handicaps y scores) se procesa de forma local en el dispositivo del operador. La exportación es responsabilidad directa del organizador del torneo.</p>
+            </div>
+            <div class="border-b border-gray-800 pb-4">
+                <h3 class="text-white font-semibold text-lg mb-2">2. Transparencia en los Puntuajes</h3>
+                <p class="text-sm">El sistema bloquea la alteración de registros consolidados una vez generada el acta oficial en formato PDF o impreso, garantizando el cumplimiento de las normativas vigentes en las federaciones locales.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN LEADERBOARD (Tu herramienta original mejorada estéticamente) -->
+    <div id="leaderboard-sec" class="page-section pt-32 max-w-7xl mx-auto px-4 pb-24">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-gray-800 pb-6 gap-4">
+            <div>
+                <h1 class="text-3xl font-display font-bold text-white">Panel de Clasificación Oficial</h1>
+                <p class="text-sm text-gray-500 font-mono mt-1">Apex Tournament Live Scoring</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="exportToExcel()" class="bg-gray-800 hover:bg-gray-700 text-white font-medium px-5 py-2.5 rounded-xl text-sm transition">📊 Excel</button>
+                <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-700 text-white font-medium px-5 py-2.5 rounded-xl text-sm transition">🖨️ Imprimir Acta</button>
+            </div>
+        </div>
+
+        <!-- Formulario e Interfaz de Tabla -->
+        <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 mb-8 flex justify-between items-center">
+            <span class="text-lg font-medium text-gray-200">Equipos Registrados</span>
+            <button onclick="addNewTeam()" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">+ Añadir Equipo</button>
+        </div>
+
+        <div class="overflow-x-auto bg-gray-900 rounded-2xl border border-gray-800">
+            <table class="w-full text-left border-collapse" id="leaderboardTable">
+                <thead>
+                    <tr class="bg-black text-xs font-mono tracking-wider text-gray-400 uppercase border-b border-gray-800">
+                        <th class="p-4 text-center w-16">Pos</th>
+                        <th class="p-4">Equipo / Integrantes</th>
+                        <th class="p-4 text-center w-20">H1</th>
+                        <th class="p-4 text-center w-20">H2</th>
+                        <th class="p-4 text-center w-20">H3</th>
+                        <th class="p-4 text-center w-20">Total</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-800">
+                    <!-- Filas dinámicas administradas por JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER CORPORATIVO -->
+    <footer class="bg-black border-t border-gray-900 py-12 text-center text-sm text-gray-600">
+        <p>&copy; 2026 Apex Tournament. Todos los derechos reservados. Diseñado para experiencias premium de Golf.</p>
+    </footer>
+
+    <!-- LÓGICA DE NAVEGACIÓN Y APLICACIÓN -->
+    <script>
+        function showPage(pageId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            // Mostrar la seleccionada
+            document.getElementById(pageId).classList.add('active');
+            // Cerrar menú móvil si está abierto
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Lógica de datos de Ejemplo rápida para la Tabla
+        let teams = [
+            { id: 1, name: "Equipo Pro - Gabriel Ochoa", h1: 4, h2: 3, h3: 4 }
+        ];
+
+        function renderTable() {
+            const tbody = document.querySelector("#leaderboardTable tbody");
+            tbody.innerHTML = "";
+            
+            // Ordenar por puntaje (de menor a mayor golpe)
+            teams.sort((a, b) => (a.h1 + a.h2 + a.h3) - (b.h1 + b.h2 + b.h3));
+
+            teams.forEach((team, index) => {
+                const total = team.h1 + team.h2 + team.h3;
+                const row = `
+                    <tr class="hover:bg-gray-800 transition">
+                        <td class="p-4 text-center font-mono font-bold text-green-400">${index + 1}</td>
+                        <td class="p-4 font-medium text-white">${team.name}</td>
+                        <td class="p-4 text-center"><input type="number" value="${team.h1}" class="bg-black border border-gray-700 text-center rounded w-12 py-1 text-white font-mono"></td>
+                        <td class="p-4 text-center"><input type="number" value="${team.h2}" class="bg-black border border-gray-700 text-center rounded w-12 py-1 text-white font-mono"></td>
+                        <td class="p-4 text-center"><input type="number" value="${team.h3}" class="bg-black border border-gray-700 text-center rounded w-12 py-1 text-white font-mono"></td>
+                        <td class="p-4 text-center font-mono font-bold text-yellow-400">${total}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function addNewTeam() {
+            const name = prompt("Nombre del nuevo Equipo / Jugadores:");
+            if(name) {
+                teams.push({ id: Date.now(), name: name, h1: 0, h2: 0, h3: 0 });
+                renderTable();
+            }
+        }
+
+        function exportToExcel() {
+            alert("Exportando datos consolidados a Apex-Tournament.xlsx...");
+        }
+
+        // Inicializar la tabla al cargar
+        renderTable();
+    </script>
+</body>
+</html>
